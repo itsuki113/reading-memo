@@ -3,8 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ブラウザだけで完結するBYOK方式の読書アシスタント。主観と外部意見を厳格に分離した読書メモ生成、検索、次に読む本リスト管理、バックアップに対応。" />
-  <title>読書アシスタント</title>
+  <title>読書アシスタント｜AIで読書メモ作成・次に読む本を管理（無料・ブラウザ完結）</title>
+  <meta name="description" content="サーバー不要・ブラウザだけで完結する無料のAI読書メモ・読書記録Webアプリ。Gemini 3.8 Flash（BYOK方式）で自分の感想と研究家視点の解説を厳格に分離して整理。画像添付、タイトル検索、Markdown出力、次に読む本リスト自動補充、JSONバックアップに対応。" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#275343" />
+  <link rel="canonical" href="https://itsuki113.github.io/reading-memo/" />
+
+  <!-- Google Search Console 所有権確認用メタタグ -->
+  <meta name="google-site-verification" content="vRj2DxF0NYfwbfK85XOEUqcrsIaCUFSop3Jb7NWlW9Y" />
+
+  <!-- Open Graph / SNSシェア設定 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="読書アシスタント" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:url" content="https://itsuki113.github.io/reading-memo/" />
+  <meta property="og:title" content="読書アシスタント｜AIで読書メモ作成・次に読む本を管理（無料・ブラウザ完結）" />
+  <meta property="og:description" content="ブラウザ完結・登録不要のAI読書メモWebアプリ。自分の主観と外部意見を分離して構造化し、Markdown出力や次に読む本リストの自動補充まで対応。" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="読書アシスタント｜AIで読書メモ作成・次に読む本を管理" />
+  <meta name="twitter:description" content="ブラウザ完結・登録不要のAI読書メモWebアプリ。Gemini 3.8 Flash（BYOK）で主観と研究家視点を分離した読書ノートを作成。" />
+
+  <!-- 構造化データ（WebApplication + FAQPage） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "読書アシスタント",
+        "url": "https://itsuki113.github.io/reading-memo/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ja",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        "description": "サーバー不要・ブラウザ完結で使えるBYOK方式のAI読書メモ・読書リスト管理Webアプリ。自分の感想と研究家視点のフィードバックを分離して記録し、Markdown出力やJSONバックアップに対応します。",
+        "featureList": [
+          "Gemini 3.8 Flash（BYOK）による主観・外部意見を分離した5項目読書メモ生成",
+          "ページ写真・手書きメモ画像のクライアント側圧縮とマルチモーダル解析",
+          "タイトルでのインクリメンタル検索・Markdownコピー・.mdファイルダウンロード",
+          "次に読む本リストのAIあらすじ取得と読了時の自動削除・3冊自動補充",
+          "localStorage保存とJSON形式の全データエクスポート・インポート"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "会員登録やサーバーへのデータ送信は必要ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "会員登録は不要です。APIキー・読書メモ・次に読む本リストはすべて利用者のブラウザ内（localStorage）にのみ保存され、Google Gemini API 以外の外部サーバーへは送信されません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "端末を変えたりブラウザのキャッシュを削除したりしてもデータは引き継げますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。設定タブから全データをJSONファイルとしてエクスポート（バックアップ）し、別の端末やブラウザでインポート（復元）できます。個別の読書メモもMarkdown形式でコピー・ダウンロード可能です。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23275343'/%3E%3Cpath d='M9 23.5A2 2 0 0 1 11 21.5h12v-13H11A2 2 0 0 0 9 10.5v13z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -142,9 +211,11 @@
     .onboarding-wrap {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      gap: 20px;
+      padding: 28px 16px 44px;
     }
 
     .onboarding-card {
@@ -155,6 +226,56 @@
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-md);
       padding: 26px 28px;
+    }
+
+    .onboarding-overview {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .onboarding-overview h2 {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .overview-list {
+      margin: 0 0 16px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .overview-list strong {
+      color: var(--text);
+    }
+
+    .overview-faq {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .overview-faq dt {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+
+    .overview-faq dd {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
     }
 
     .brand-mark {
@@ -1289,7 +1410,7 @@
 </head>
 <body>
   <!-- ================= Onboarding View (Shown ONLY when API key is unset) ================= -->
-  <section id="onboarding-view" class="onboarding-wrap hidden" aria-label="初期設定">
+  <section id="onboarding-view" class="onboarding-wrap" aria-label="初期設定とアプリ概要">
     <div class="onboarding-card">
       <div class="brand-mark">
         <span class="brand-icon" aria-hidden="true">
@@ -1301,9 +1422,9 @@
         <span class="brand-name">読書アシスタント</span>
       </div>
 
-      <h1 class="onboarding-title">Gemini APIキーを設定してください</h1>
+      <h1 class="onboarding-title">AI読書アシスタント：Gemini APIキーを設定してください</h1>
       <p class="onboarding-lead">
-        このアプリはサーバーを使わず、あなたのブラウザ内だけで完結します。ご自身の Gemini APIキー（モデル: <code data-model-name>gemini-3.8-flash</code>）を入力すると利用を開始できます。
+        このアプリはサーバーを使わず、あなたのブラウザ内だけで完結する読書メモ・読書リスト管理ツールです。ご自身の Gemini APIキー（モデル: <code data-model-name>gemini-3.8-flash</code>）を入力すると利用を開始できます。
       </p>
 
       <div class="steps-box">
@@ -1370,6 +1491,31 @@
         <span>APIキーや読書メモはこのブラウザ内（localStorage）にのみ保存され、Google Gemini API 以外の外部サーバーへは送信されません。</span>
       </div>
     </div>
+
+    <article class="onboarding-overview" aria-label="読書アシスタントの主な機能">
+      <h2>読書アシスタントでできること</h2>
+      <ul class="overview-list">
+        <li><strong>主観と外部意見を分離したAI読書メモ作成</strong>：書籍タイトル・感想・疑問やページ写真（複数画像・自動圧縮対応）から、要約・感想・重要ポイント・疑問の解説・具体的な学習提案の5項目をプレーンテキストで整理します。</li>
+        <li><strong>読書メモの一覧管理・検索・Markdown出力</strong>：保存した読書記録をタイトルで高速検索でき、ワンクリックでMarkdownコピーや <code>.md</code> ファイルのダウンロードが可能です。</li>
+        <li><strong>次に読む本リストの自動管理</strong>：気になる本を追加するとAIがあらすじとおすすめ理由を取得。読了時にリストから一致タイトルを削除し、残り5冊以下になると関連書を3冊自動補充します。</li>
+        <li><strong>ブラウザ完結・JSONバックアップ対応</strong>：会員登録や外部DBは不要。端末変更やキャッシュ削除に備えて、全データのJSONエクスポート／インポート機能を備えています。</li>
+      </ul>
+      <dl class="overview-faq">
+        <div>
+          <dt>会員登録やサーバーへのデータ保存は必要ですか？</dt>
+          <dd>不要です。データはすべてお使いのブラウザ内（localStorage）に保存され、各利用者の端末ごとに独立して管理されます。</dd>
+        </div>
+        <div>
+          <dt>スマホや別PCへデータを引き継げますか？</dt>
+          <dd>設定タブからJSONファイルで全データをエクスポートし、別の端末・ブラウザでインポートするだけで復元できます。</dd>
+        </div>
+      </dl>
+      <noscript>
+        <p style="margin-top: 12px; color: var(--danger); font-weight: 600;">
+          このWebアプリを利用するにはブラウザの JavaScript を有効にしてください。
+        </p>
+      </noscript>
+    </article>
   </section>
 
   <!-- ================= Main Application Shell ================= -->
